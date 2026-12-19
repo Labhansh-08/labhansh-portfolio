@@ -4,6 +4,7 @@ import { siteMetadata } from '../data/site';
 
 const canonicalUrl = new URL(Astro.url.pathname, siteMetadata.url);
 const socialImageUrl = new URL(siteMetadata.socialImage, siteMetadata.url);
+const personJsonLd = JSON.stringify(siteMetadata.person).replace(/</g, '\\u003C');
 ---
 
 <!doctype html>
@@ -34,6 +35,7 @@ const socialImageUrl = new URL(siteMetadata.socialImage, siteMetadata.url);
 		<meta name="twitter:image" content={socialImageUrl.href} />
 		<meta name="twitter:image:alt" content={siteMetadata.socialImageAlt} />
 		<title>{siteMetadata.title}</title>
+		<script type="application/ld+json" set:html={personJsonLd} />
 	</head>
 	<body>
 		<a class="skip-link" href="#main-content">Skip to content</a>
