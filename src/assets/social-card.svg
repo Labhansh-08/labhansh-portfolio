@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0V24" stroke="#1B201E" stroke-opacity=".07"/>
+    </pattern>
+    <pattern id="cells" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M0 10H20M10 0V20" stroke="#1B201E" stroke-opacity=".12"/>
+      <circle cx="10" cy="10" r="1.7" fill="#1B201E" fill-opacity=".26"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="630" fill="#F5F4F0"/>
+
+  <circle cx="108" cy="91" r="22" stroke="#C6CCC5"/>
+  <path d="M101 78V103H116" stroke="#385FA8" stroke-width="1.8" stroke-linecap="square"/>
+  <circle cx="117" cy="80" r="2.5" fill="#8EA9DF"/>
+  <text x="146" y="98" fill="#1B201E" font-family="Avenir Next, Avenir, Segoe UI, sans-serif" font-size="17" font-weight="600" letter-spacing=".2">Labhansh Chauhan</text>
+
+  <text x="96" y="177" fill="#385FA8" font-family="SFMono-Regular, Consolas, monospace" font-size="13" letter-spacing="2">ELECTRICAL ENGINEERING / DTU</text>
+  <text x="91" y="297" fill="#1B201E" font-family="Georgia, Times New Roman, serif" font-size="96" letter-spacing="-5">Labhansh</text>
+  <text x="91" y="393" fill="#1B201E" font-family="Georgia, Times New Roman, serif" font-size="96" font-style="italic" letter-spacing="-5">Chauhan<tspan fill="#385FA8">.</tspan></text>
+  <text x="98" y="454" fill="#414944" font-family="Avenir Next, Avenir, Segoe UI, sans-serif" font-size="21">Electrical Engineering undergraduate</text>
+  <text x="98" y="493" fill="#707873" font-family="Avenir Next, Avenir, Segoe UI, sans-serif" font-size="16">Exploring VLSI, semiconductor technology,</text>
+  <text x="98" y="519" fill="#707873" font-family="Avenir Next, Avenir, Segoe UI, sans-serif" font-size="16">digital design and embedded systems.</text>
+
+  <rect x="744" y="126" width="362" height="362" fill="#FBFAF7" stroke="#D9DDD7"/>
+  <rect x="744" y="126" width="362" height="362" fill="url(#grid)"/>
+  <text x="766" y="153" fill="#707873" font-family="SFMono-Regular, Consolas, monospace" font-size="9" letter-spacing="1.2">HARDWARE / COMPUTATION</text>
+
+  <g stroke="#9DA69F" stroke-width="1.2">
+    <path d="M744 245H817V217H851"/>
+    <path d="M744 279H827V270H851"/>
+    <path d="M744 313H817V331H851"/>
+    <path d="M744 347H807V376H851"/>
+    <path d="M999 217H1030V198H1106"/>
+    <path d="M999 270H1042V276H1106"/>
+    <path d="M999 331H1030V339H1106"/>
+    <path d="M999 376H1015V397H1106"/>
+  </g>
+  <g stroke="#385FA8" stroke-width="1.7">
+    <path d="M744 279H827V270H851"/>
+    <path d="M999 331H1030V339H1106"/>
+  </g>
+  <g fill="#F5F4F0" stroke="#385FA8" stroke-width="1.5">
+    <circle cx="817" cy="245" r="4"/>
+    <circle cx="827" cy="279" r="4"/>
+    <circle cx="817" cy="313" r="4"/>
+    <circle cx="807" cy="347" r="4"/>
+    <circle cx="1030" cy="217" r="4"/>
+    <circle cx="1042" cy="270" r="4"/>
+    <circle cx="1030" cy="331" r="4"/>
+    <circle cx="1015" cy="376" r="4"/>
+  </g>
+
+  <rect x="855" y="206" width="148" height="187" rx="2" fill="#E9E9E2"/>
+  <rect x="851" y="202" width="148" height="187" rx="2" fill="#F3F2ED" stroke="#7D8780" stroke-width="1.2"/>
+  <rect x="869" y="220" width="112" height="151" fill="#EEEDE7"/>
+  <rect x="869" y="220" width="112" height="151" fill="url(#cells)"/>
+  <path d="M869 260H894V244H919V278H945V260H981M869 302H897V324H923V302H949V346H981" stroke="#385FA8" stroke-width="1.5"/>
+  <g fill="#F5F4F0" stroke="#385FA8" stroke-width="1.3">
+    <circle cx="894" cy="260" r="3"/>
+    <circle cx="919" cy="244" r="3"/>
+    <circle cx="945" cy="278" r="3"/>
+    <circle cx="897" cy="302" r="3"/>
+    <circle cx="923" cy="324" r="3"/>
+    <circle cx="949" cy="302" r="3"/>
+  </g>
+  <path d="M1035 239H1047L1054 225L1064 254L1074 232L1084 239H1097" stroke="#385FA8" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="round"/>
+  <text x="927" y="421" text-anchor="middle" fill="#414944" font-family="SFMono-Regular, Consolas, monospace" font-size="8" letter-spacing="1.2">LOGIC / SILICON / SYSTEMS</text>
+  <text x="766" y="464" fill="#89918B" font-family="SFMono-Regular, Consolas, monospace" font-size="8" letter-spacing="1">CONCEPT / NOT TO SCALE</text>
+
+  <path d="M96 567H1104" stroke="#D9DDD7"/>
+  <text x="96" y="595" fill="#707873" font-family="SFMono-Regular, Consolas, monospace" font-size="10" letter-spacing="1.5">LABHANSH.ME</text>
+  <text x="1104" y="595" text-anchor="end" fill="#707873" font-family="SFMono-Regular, Consolas, monospace" font-size="10" letter-spacing="1.2">ELECTRICAL ENGINEERING / DTU</text>
+</svg>
