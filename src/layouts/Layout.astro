@@ -1,23 +1,42 @@
+---
+import '../styles/global.css';
+import { siteMetadata } from '../data/site';
+
+const canonicalUrl = new URL(Astro.url.pathname, siteMetadata.url);
+const socialImageUrl = new URL(siteMetadata.socialImage, siteMetadata.url);
+---
+
 <!doctype html>
 <html lang="en">
 	<head>
 		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" sizes="any" />
+		<link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+		<meta name="theme-color" content="#f5f4f0" />
+		<meta name="description" content={siteMetadata.description} />
+		<meta name="robots" content="index, follow, max-image-preview:large" />
+		<link rel="canonical" href={canonicalUrl.href} />
+		<link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+		<meta property="og:type" content="website" />
+		<meta property="og:site_name" content={siteMetadata.name} />
+		<meta property="og:title" content={siteMetadata.title} />
+		<meta property="og:description" content={siteMetadata.description} />
+		<meta property="og:url" content={canonicalUrl.href} />
+		<meta property="og:image" content={socialImageUrl.href} />
+		<meta property="og:image:type" content="image/png" />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content={siteMetadata.socialImageAlt} />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={siteMetadata.title} />
+		<meta name="twitter:description" content={siteMetadata.description} />
+		<meta name="twitter:image" content={socialImageUrl.href} />
+		<meta name="twitter:image:alt" content={siteMetadata.socialImageAlt} />
+		<title>{siteMetadata.title}</title>
 	</head>
 	<body>
+		<a class="skip-link" href="#main-content">Skip to content</a>
 		<slot />
 	</body>
 </html>
-
-<style>
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
-	}
-</style>

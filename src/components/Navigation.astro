@@ -1,0 +1,122 @@
+<header class="site-header">
+	<div class="site-header__inner">
+		<a class="wordmark" href="#top" aria-label="Labhansh Chauhan - home">
+			<span class="wordmark__mark" aria-hidden="true">L</span>
+			<span class="wordmark__name">Labhansh Chauhan</span>
+		</a>
+
+		<nav class="desktop-nav" aria-label="Main navigation">
+			<a href="#top" aria-current="page">Home</a>
+			<a href="#about">About</a>
+			<a href="#education">Education</a>
+			<a href="#focus">Focus</a>
+			<a href="#contact">Contact</a>
+		</nav>
+
+		<a
+			class="header-link"
+			href="https://github.com/Labhansh-08"
+			target="_blank"
+			rel="noopener noreferrer"
+			aria-label="Visit Labhansh Chauhan on GitHub (opens in a new tab)"
+		>
+			GitHub <span aria-hidden="true">↗</span>
+		</a>
+
+		<div class="mobile-nav" data-mobile-nav>
+			<button
+				class="mobile-nav__toggle"
+				type="button"
+				aria-label="Toggle navigation"
+				aria-expanded="false"
+				aria-controls="mobile-nav-panel"
+			>
+				<span class="mobile-nav__label">Menu</span>
+				<span class="mobile-nav__icon" aria-hidden="true"><i></i><i></i></span>
+			</button>
+			<nav class="mobile-nav__panel" id="mobile-nav-panel" aria-label="Mobile navigation" hidden>
+				<a href="#top" aria-current="page">Home</a>
+				<a href="#about">About</a>
+				<a href="#education">Education</a>
+				<a href="#focus">Focus</a>
+				<a href="#contact">Contact</a>
+				<a
+					class="mobile-nav__profile"
+					href="https://github.com/Labhansh-08"
+					target="_blank"
+					rel="noopener noreferrer"
+					aria-label="Open Labhansh Chauhan's GitHub profile in a new tab"
+				>
+					GitHub <span aria-hidden="true">↗</span>
+				</a>
+			</nav>
+		</div>
+	</div>
+</header>
+
+<script>
+	const mobileNavigation = document.querySelector<HTMLElement>('[data-mobile-nav]');
+	const mobileNavigationToggle =
+		mobileNavigation?.querySelector<HTMLButtonElement>('.mobile-nav__toggle');
+	const mobileNavigationPanel =
+		mobileNavigation?.querySelector<HTMLElement>('.mobile-nav__panel');
+
+	if (mobileNavigation && mobileNavigationToggle && mobileNavigationPanel) {
+		const closeMobileNavigation = (restoreFocus = false) => {
+			mobileNavigationPanel.hidden = true;
+			mobileNavigationToggle.setAttribute('aria-expanded', 'false');
+			mobileNavigation.removeAttribute('data-open');
+
+			if (restoreFocus) {
+				mobileNavigationToggle.focus();
+			}
+		};
+
+		mobileNavigationToggle.addEventListener('click', () => {
+			const isExpanded = mobileNavigationToggle.getAttribute('aria-expanded') === 'true';
+			mobileNavigationPanel.hidden = isExpanded;
+			mobileNavigationToggle.setAttribute('aria-expanded', String(!isExpanded));
+			mobileNavigation.toggleAttribute('data-open', !isExpanded);
+		});
+
+		document.addEventListener('keydown', (event) => {
+			if (event.key === 'Escape' && mobileNavigationToggle.getAttribute('aria-expanded') === 'true') {
+				event.preventDefault();
+				closeMobileNavigation(true);
+			}
+		});
+
+		document.addEventListener('pointerdown', (event) => {
+			if (
+				event.target instanceof Node &&
+				!mobileNavigation.contains(event.target) &&
+				mobileNavigationToggle.getAttribute('aria-expanded') === 'true'
+			) {
+				closeMobileNavigation();
+			}
+		});
+
+		mobileNavigation.addEventListener('focusout', (event) => {
+			if (
+				!(event.relatedTarget instanceof Node && mobileNavigation.contains(event.relatedTarget)) &&
+				mobileNavigationToggle.getAttribute('aria-expanded') === 'true'
+			) {
+				closeMobileNavigation();
+			}
+		});
+
+		mobileNavigationPanel.querySelectorAll<HTMLAnchorElement>('a').forEach((link) => {
+			link.addEventListener('click', () => {
+				const target = link.hash ? document.getElementById(link.hash.slice(1)) : null;
+				closeMobileNavigation();
+				target?.focus({ preventScroll: true });
+			});
+		});
+
+		window.matchMedia('(min-width: 821px)').addEventListener('change', (event) => {
+			if (event.matches) {
+				closeMobileNavigation();
+			}
+		});
+	}
+</script>
