@@ -5,67 +5,95 @@
 	aria-labelledby="focus-title"
 >
 	<div class="focus-section__inner section-shell">
-		<div class="focus-section__heading">
+		<div class="focus-section__heading" data-scroll-reveal>
 			<div>
 				<p class="eyebrow">
 					<span class="eyebrow__index">04</span>
 					<span class="eyebrow__rule" aria-hidden="true"></span>
 					Areas of interest
 				</p>
-				<h2 id="focus-title">Technical focus</h2>
+				<h2 id="focus-title">Technical interests</h2>
 			</div>
 			<p class="focus-section__intro">
-				Topics I'm learning and exploring as I build my engineering foundations.
+				Areas I'm learning and exploring as I build my engineering foundations.
 			</p>
 		</div>
 
 		<div class="focus-grid">
-			<article class="focus-area" aria-labelledby="focus-vlsi">
-				<div class="focus-area__title-group">
-					<p class="focus-area__index">01 / LOGIC</p>
-					<h3 id="focus-vlsi">VLSI &amp;<br />Digital Design</h3>
-				</div>
-				<p class="focus-area__summary">
-					Exploring digital logic, hardware description, and the foundations of semiconductor
-					technology.
-				</p>
-				<ul class="focus-area__topics" aria-label="VLSI and digital design learning areas">
-					<li>Digital electronics</li>
-					<li>Verilog</li>
-					<li>SystemVerilog</li>
-					<li>Semiconductor technology</li>
-				</ul>
-			</article>
-
 			<article class="focus-area" aria-labelledby="focus-embedded">
 				<div class="focus-area__title-group">
-					<p class="focus-area__index">02 / SYSTEMS</p>
-					<h3 id="focus-embedded">Embedded<br />Systems</h3>
+					<p class="focus-area__index">01 / SYSTEMS</p>
+					<h3 id="focus-embedded">Embedded Systems<br />&amp; Firmware</h3>
 				</div>
 				<p class="focus-area__summary">
-					Learning how microcontrollers connect embedded software with physical hardware.
+					Exploring how microcontrollers, firmware, and C connect software with physical
+					systems.
 				</p>
-				<ul class="focus-area__topics" aria-label="Embedded systems learning areas">
-					<li>Microcontrollers</li>
-					<li>STM32</li>
-					<li>Embedded programming</li>
-					<li>Hardware-software interaction</li>
+				<ul
+					class="focus-area__topics"
+					aria-label="Embedded systems and firmware topics I'm exploring"
+				>
+					<li>STM32 microcontrollers</li>
+					<li>Embedded C</li>
+					<li>Firmware development</li>
+					<li>Hardware-software integration</li>
 				</ul>
 			</article>
 
-			<article class="focus-area" aria-labelledby="focus-programming">
+			<article class="focus-area" aria-labelledby="focus-digital">
 				<div class="focus-area__title-group">
-					<p class="focus-area__index">03 / PROGRAMMING</p>
-					<h3 id="focus-programming">Programming</h3>
+					<p class="focus-area__index">02 / LOGIC</p>
+					<h3 id="focus-digital">Digital Design<br />&amp; VLSI</h3>
 				</div>
 				<p class="focus-area__summary">
-					Developing programming foundations with languages used across engineering.
+					Learning digital logic and hardware description while exploring FPGA development
+					and VLSI fundamentals.
 				</p>
-				<ul class="focus-area__topics" aria-label="Programming languages">
-					<li>C</li>
-					<li>Python</li>
+				<ul class="focus-area__topics" aria-label="Digital design and VLSI topics I'm exploring">
+					<li>Digital logic design</li>
+					<li>Verilog / SystemVerilog</li>
+					<li>FPGA development</li>
+					<li>VLSI fundamentals</li>
+				</ul>
+			</article>
+
+			<article class="focus-area" aria-labelledby="focus-tools">
+				<div class="focus-area__title-group">
+					<p class="focus-area__index">03 / TOOLS</p>
+					<h3 id="focus-tools">Engineering Tools</h3>
+				</div>
+				<p class="focus-area__summary">
+					Getting familiar with tools for circuit design, simulation, FPGA work, and STM32
+					firmware.
+				</p>
+				<ul class="focus-area__topics" aria-label="Engineering tools I'm exploring">
+					<li>KiCad</li>
+					<li>LTspice</li>
+					<li>AMD Vivado</li>
+					<li>STM32CubeIDE</li>
 				</ul>
 			</article>
 		</div>
 	</div>
 </section>
+
+<script>
+	const focusGrid = document.querySelector<HTMLElement>(".focus-grid");
+
+	if (focusGrid && "IntersectionObserver" in window) {
+		const observer = new IntersectionObserver(
+			(entries, currentObserver) => {
+				for (const entry of entries) {
+					if (entry.isIntersecting) {
+						entry.target.classList.add("is-visible");
+						currentObserver.unobserve(entry.target);
+					}
+				}
+			},
+			{ threshold: 0.15 },
+		);
+
+		focusGrid.dataset.revealReady = "";
+		focusGrid.querySelectorAll(".focus-area").forEach((card) => observer.observe(card));
+	}
+</script>

@@ -1,0 +1,89 @@
+---
+import { getCollection } from 'astro:content';
+import Stm32SignalDiagram from '../projects/Stm32SignalDiagram.astro';
+
+const projects = (await getCollection('projects'))
+	.filter(({ data }) => data.featured)
+	.sort((a, b) => a.data.order - b.data.order || a.data.title.localeCompare(b.data.title))
+	.slice(0, 5);
+---
+
+<section
+	class="projects-section"
+	id="projects"
+	tabindex="-1"
+	aria-labelledby="projects-title"
+>
+	<div class="projects-section__inner section-shell">
+		<div class="section-meta">
+			<p class="eyebrow">
+				<span class="eyebrow__rule" aria-hidden="true"></span>
+				Projects
+			</p>
+			<span class="section-meta__note">Featured engineering work</span>
+		</div>
+
+		<div class="projects-section__heading" data-scroll-reveal>
+			<h2 id="projects-title">Selected work</h2>
+			<p class="projects-section__intro">
+				A small selection of practical engineering projects as I learn.
+			</p>
+		</div>
+
+		<div
+			class:list={[
+				'project-grid',
+				{
+					'project-grid--single': projects.length === 1,
+					'project-grid--odd': projects.length > 1 && projects.length % 2 !== 0,
+				},
+			]}
+			data-scroll-reveal="stagger"
+		>
+			{
+				projects.map((project) => (
+					<article
+						class:list={['project-card', { 'project-card--single': projects.length === 1 }]}
+						aria-labelledby={`project-title-${project.id}`}
+					>
+						{project.data.thumbnail ? (
+							<div class="project-card__visual">
+								<img
+									class="project-card__thumbnail"
+									src={project.data.thumbnail.src}
+									alt={project.data.thumbnail.alt}
+									loading="lazy"
+									decoding="async"
+								/>
+							</div>
+						) : project.id === 'stm32-gpio-button-control' ? (
+							<div class="project-card__visual">
+								<Stm32SignalDiagram
+									variant="card"
+									captionId={`stm32-card-diagram-caption-${project.id}`}
+								/>
+							</div>
+						) : null}
+
+						<div class="project-card__content">
+							<h3 id={`project-title-${project.id}`}>{project.data.title}</h3>
+							<p class="project-card__description">{project.data.description}</p>
+							<ul
+								class="project-tech"
+								aria-label={`Technologies for ${project.data.title}`}
+							>
+								{project.data.technologies.map((technology) => <li>{technology}</li>)}
+							</ul>
+							<a class="project-card__link" href={`/projects/${project.id}/`}>
+								View project
+								<svg aria-hidden="true" viewBox="0 0 16 16" fill="none">
+									<path d="M3.5 8h9m-4-4 4 4-4 4" />
+								</svg>
+							</a>
+						</div>
+					</article>
+				))
+			}
+		</div>
+	</div>
+</section>

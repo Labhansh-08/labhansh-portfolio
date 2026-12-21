@@ -1,27 +1,44 @@
 ---
+import BrandMark from './BrandMark.astro';
+
+interface Props {
+	homePath?: string;
+}
+
+const { homePath = '' } = Astro.props;
 const year = new Date().getFullYear();
+const sectionHref = (section: string) => `${homePath}#${section}`;
 ---
 
 <footer class="site-footer">
 	<div class="site-footer__inner section-shell">
 		<div class="site-footer__top">
-			<a class="wordmark" href="#top" aria-label="Labhansh Chauhan - back to top">
-				<span class="wordmark__mark" aria-hidden="true">L</span>
-				<span class="wordmark__name">Labhansh Chauhan</span>
-			</a>
+			<div class="site-footer__identity">
+				<a class="wordmark" href={sectionHref('top')} aria-label="Labhansh Chauhan - back to top">
+					<BrandMark />
+					<span class="wordmark__name">Labhansh Chauhan</span>
+				</a>
+				<p class="site-footer__context">Electrical Engineering <span aria-hidden="true">/</span> DTU</p>
+			</div>
 
-			<nav class="site-footer__nav" aria-label="Footer navigation">
-				<a href="#top">Home</a>
-				<a href="#about">About</a>
-				<a href="#education">Education</a>
-				<a href="#focus">Focus</a>
-				<a href="#contact">Contact</a>
-			</nav>
+			<div class="site-footer__navigation">
+				<p class="site-footer__label">Explore</p>
+				<nav class="site-footer__nav" aria-label="Footer navigation">
+					<a href={sectionHref('top')}>Home</a>
+					<a href={sectionHref('about')}>About</a>
+					<a href={sectionHref('education')}>Education</a>
+					<a href={sectionHref('focus')}>Technical interests</a>
+					<a href={sectionHref('projects')}>Projects</a>
+					<a href={sectionHref('contact')}>Contact</a>
+				</nav>
+			</div>
+		</div>
 
-			<div class="site-footer__profiles">
+		<div class="site-footer__bottom">
+			<nav class="site-footer__profiles" aria-label="Social profiles">
 				<a
 					class="site-footer__profile"
-					href="https://www.linkedin.com/in/labhansh-chauhan-a3312b1b7/"
+					href="https://www.linkedin.com/in/labhansh-chauhan/"
 					target="_blank"
 					rel="noopener noreferrer"
 					aria-label="Open Labhansh Chauhan's LinkedIn profile in a new tab"
@@ -37,12 +54,14 @@ const year = new Date().getFullYear();
 				>
 					GitHub <span aria-hidden="true">↗</span>
 				</a>
-			</div>
-		</div>
-
-		<div class="site-footer__bottom">
+			</nav>
 			<p>&copy; {year} Labhansh Chauhan</p>
-			<p>Electrical Engineering <span aria-hidden="true">/</span> DTU</p>
+			<a class="site-footer__back" href={sectionHref('top')}>
+				Back to top
+				<svg aria-hidden="true" viewBox="0 0 16 16" fill="none">
+					<path d="M8 13.5v-10m0 0-4 4m4-4 4 4" />
+				</svg>
+			</a>
 		</div>
 	</div>
 </footer>

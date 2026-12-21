@@ -1,0 +1,86 @@
+---
+import { getCollection, render } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+import Footer from '../../components/Footer.astro';
+import Navigation from '../../components/Navigation.astro';
+import Stm32SignalDiagram from '../../components/projects/Stm32SignalDiagram.astro';
+import Layout from '../../layouts/Layout.astro';
+import { siteMetadata } from '../../data/site';
+
+interface Props {
+	project: CollectionEntry<'projects'>;
+}
+
+export async function getStaticPaths() {
+	const projects = await getCollection('projects');
+
+	return projects.map((project) => ({
+		params: { slug: project.id },
+		props: { project },
+	}));
+}
+
+const { project } = Astro.props;
+const { Content } = await render(project);
+const pageTitle = `${project.data.title} | ${siteMetadata.name}`;
+---
+
+<Layout title={pageTitle} description={project.data.description}>
+	<Navigation homePath="/" />
+	<main id="main-content">
+		<article class="project-detail" aria-labelledby="project-detail-title">
+			<div class="section-shell project-detail__shell">
+				<a class="project-detail__back" href="/#projects">
+					<svg aria-hidden="true" viewBox="0 0 16 16" fill="none">
+						<path d="M12.5 8h-9m4 4-4-4 4-4" />
+					</svg>
+					Back to selected work
+				</a>
+
+				<header class="project-detail__header" data-scroll-reveal>
+					<p class="project-detail__eyebrow">Project documentation</p>
+					<h1 id="project-detail-title">{project.data.title}</h1>
+					<p class="project-detail__intro">{project.data.description}</p>
+					<ul class="project-tech" aria-label={`Technologies for ${project.data.title}`}>
+						{project.data.technologies.map((technology) => <li>{technology}</li>)}
+					</ul>
+				</header>
+
+				{
+					project.data.thumbnail ? (
+						<figure class="project-detail__visual project-detail__image" data-scroll-reveal>
+							<img src={project.data.thumbnail.src} alt={project.data.thumbnail.alt} />
+						</figure>
+					) : project.id === 'stm32-gpio-button-control' ? (
+						<div class="project-detail__visual" data-scroll-reveal>
+							<Stm32SignalDiagram
+								variant="detail"
+								captionId={`stm32-detail-diagram-caption-${project.id}`}
+							/>
+						</div>
+					) : null
+				}
+
+				<div class="project-detail__body" data-scroll-reveal>
+					<Content />
+				</div>
+
+				<div class="project-detail__actions" data-scroll-reveal>
+					<a
+						class="button button--primary"
+						href={project.data.repository}
+						target="_blank"
+						rel="noopener noreferrer"
+					>
+						View repository
+						<svg aria-hidden="true" viewBox="0 0 16 16" fill="none">
+							<path d="M5 11 11.5 4.5M6 4.5h5.5V10" />
+						</svg>
+					</a>
+					<a class="project-detail__back-link" href="/#projects">Back to selected work</a>
+				</div>
+			</div>
+		</article>
+	</main>
+	<Footer homePath="/" />
+</Layout>
