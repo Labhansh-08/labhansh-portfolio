@@ -2,6 +2,12 @@
 import '../styles/global.css';
 import { siteMetadata } from '../data/site';
 
+interface Props {
+	title?: string;
+	description?: string;
+}
+
+const { title = siteMetadata.title, description = siteMetadata.description } = Astro.props;
 const canonicalUrl = new URL(Astro.url.pathname, siteMetadata.url);
 const socialImageUrl = new URL(siteMetadata.socialImage, siteMetadata.url);
 const personJsonLd = JSON.stringify(siteMetadata.person).replace(/</g, '\\u003C');
@@ -13,16 +19,19 @@ const personJsonLd = JSON.stringify(siteMetadata.person).replace(/</g, '\\u003C'
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" sizes="any" />
-		<link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+		<link rel="icon" type="image/png" href="/favicon-32.png" sizes="32x32" />
+		<link rel="icon" type="image/png" href="/favicon-48.png" sizes="48x48" />
+		<link rel="shortcut icon" type="image/x-icon" href="/favicon.ico" />
+		<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
 		<meta name="theme-color" content="#f5f4f0" />
-		<meta name="description" content={siteMetadata.description} />
+		<meta name="description" content={description} />
 		<meta name="robots" content="index, follow, max-image-preview:large" />
 		<link rel="canonical" href={canonicalUrl.href} />
 		<link rel="sitemap" type="application/xml" href="/sitemap.xml" />
 		<meta property="og:type" content="website" />
 		<meta property="og:site_name" content={siteMetadata.name} />
-		<meta property="og:title" content={siteMetadata.title} />
-		<meta property="og:description" content={siteMetadata.description} />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
 		<meta property="og:url" content={canonicalUrl.href} />
 		<meta property="og:image" content={socialImageUrl.href} />
 		<meta property="og:image:type" content="image/png" />
@@ -30,15 +39,231 @@ const personJsonLd = JSON.stringify(siteMetadata.person).replace(/</g, '\\u003C'
 		<meta property="og:image:height" content="630" />
 		<meta property="og:image:alt" content={siteMetadata.socialImageAlt} />
 		<meta name="twitter:card" content="summary_large_image" />
-		<meta name="twitter:title" content={siteMetadata.title} />
-		<meta name="twitter:description" content={siteMetadata.description} />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
 		<meta name="twitter:image" content={socialImageUrl.href} />
 		<meta name="twitter:image:alt" content={siteMetadata.socialImageAlt} />
-		<title>{siteMetadata.title}</title>
-		<script type="application/ld+json" set:html={personJsonLd} />
+
+		        <title>{title}</title>
+		        <script type="application/ld+json" set:html={personJsonLd} />
+
 	</head>
 	<body>
 		<a class="skip-link" href="#main-content">Skip to content</a>
 		<slot />
+		<div class="custom-cursor" data-custom-cursor aria-hidden="true">
+			<span class="custom-cursor__ring-track" data-cursor-ring-track>
+				<span class="custom-cursor__ring"></span>
+			</span>
+			<span class="custom-cursor__dot-track" data-cursor-dot-track>
+				<span class="custom-cursor__dot"></span>
+			</span>
+		</div>
+
+		<script>
+			const cursor = document.querySelector<HTMLElement>('[data-custom-cursor]');
+			const ringTrack = cursor?.querySelector<HTMLElement>('[data-cursor-ring-track]');
+			const dotTrack = cursor?.querySelector<HTMLElement>('[data-cursor-dot-track]');
+
+			if (cursor && ringTrack && dotTrack) {
+				const root = document.documentElement;
+				const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+				const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+				const interactiveSelector =
+					'a, button, input, select, textarea, summary, [role="button"], [role="link"], [role="menuitem"], [role="tab"], [tabindex]:not([tabindex="-1"])';
+				let enabled = false;
+				let active = false;
+				let animationFrame: number | null = null;
+				let targetX = 0;
+				let targetY = 0;
+				let ringX = 0;
+				let ringY = 0;
+
+				const setPosition = (element: HTMLElement, x: number, y: number) => {
+					element.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+				};
+
+				const hideCursor = () => {
+					if (!active && animationFrame === null) {
+						return;
+					}
+
+					root.classList.remove('has-custom-cursor');
+					cursor.classList.remove('is-interactive', 'is-pressed');
+					active = false;
+
+					if (animationFrame !== null) {
+						cancelAnimationFrame(animationFrame);
+						animationFrame = null;
+					}
+				};
+
+				const updateAvailability = () => {
+					enabled = finePointer.matches && !reducedMotion.matches;
+					if (!enabled) {
+						hideCursor();
+					}
+				};
+
+				const updateInteractiveState = (target: EventTarget | null) => {
+					cursor.classList.toggle(
+						'is-interactive',
+						target instanceof Element && target.closest(interactiveSelector) !== null,
+					);
+				};
+
+				const renderCursor = () => {
+					animationFrame = null;
+					if (!enabled || !active) {
+						return;
+					}
+
+					const deltaX = targetX - ringX;
+					const deltaY = targetY - ringY;
+					ringX += deltaX * 0.18;
+					ringY += deltaY * 0.18;
+					setPosition(ringTrack, ringX, ringY);
+					setPosition(dotTrack, targetX, targetY);
+
+					if (Math.abs(deltaX) > 0.1 || Math.abs(deltaY) > 0.1) {
+						animationFrame = requestAnimationFrame(renderCursor);
+					} else {
+						ringX = targetX;
+						ringY = targetY;
+						setPosition(ringTrack, ringX, ringY);
+					}
+				};
+
+				const onPointerMove = (event: PointerEvent) => {
+					if (event.pointerType === 'touch') {
+						hideCursor();
+						return;
+					}
+
+					updateAvailability();
+					if (!enabled || (event.pointerType !== 'mouse' && event.pointerType !== 'pen')) {
+						return;
+					}
+
+					targetX = event.clientX;
+					targetY = event.clientY;
+
+					if (!active) {
+						ringX = targetX;
+						ringY = targetY;
+						setPosition(ringTrack, ringX, ringY);
+						setPosition(dotTrack, targetX, targetY);
+						active = true;
+						root.classList.add('has-custom-cursor');
+					}
+
+					updateInteractiveState(event.target);
+					if (animationFrame === null) {
+						animationFrame = requestAnimationFrame(renderCursor);
+					}
+				};
+
+				const onPointerDown = (event: PointerEvent) => {
+					if (event.pointerType === 'touch') {
+						hideCursor();
+					} else {
+						updateAvailability();
+						if (enabled && active) {
+							cursor.classList.add('is-pressed');
+						}
+					}
+				};
+
+				const onPointerUp = (event: PointerEvent) => {
+					if (event.pointerType !== 'touch') {
+						cursor.classList.remove('is-pressed');
+					}
+				};
+
+				const onPointerOver = (event: PointerEvent) => {
+					if (enabled && active) {
+						updateInteractiveState(event.target);
+					}
+				};
+
+				const onPointerOut = (event: PointerEvent) => {
+					if (!enabled || !active) {
+						return;
+					}
+
+					if (
+						event.relatedTarget instanceof Element &&
+						event.relatedTarget.closest(interactiveSelector)
+					) {
+						return;
+					}
+
+					cursor.classList.remove('is-interactive');
+				};
+
+				finePointer.addEventListener('change', updateAvailability);
+				reducedMotion.addEventListener('change', updateAvailability);
+				window.addEventListener('pointermove', onPointerMove, { passive: true });
+				window.addEventListener('pointerdown', onPointerDown, { passive: true });
+				window.addEventListener('pointerup', onPointerUp, { passive: true });
+				window.addEventListener('pointercancel', onPointerUp, { passive: true });
+				window.addEventListener('blur', hideCursor);
+				document.addEventListener('pointerover', onPointerOver, { passive: true });
+				document.addEventListener('pointerout', onPointerOut, { passive: true });
+				document.documentElement.addEventListener('pointerleave', hideCursor);
+				updateAvailability();
+			}
+
+			const revealTargets = document.querySelectorAll<HTMLElement>('[data-scroll-reveal]');
+			const revealMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+			let revealObserver: IntersectionObserver | null = null;
+
+			const stopReveals = () => {
+				revealObserver?.disconnect();
+				revealObserver = null;
+				revealTargets.forEach((target) => {
+					delete target.dataset.revealReady;
+					delete target.dataset.revealArmed;
+					target.classList.remove('is-visible');
+				});
+			};
+
+			const startReveals = () => {
+				stopReveals();
+				if (revealMotion.matches || !('IntersectionObserver' in window)) {
+					return;
+				}
+
+				revealObserver = new IntersectionObserver(
+					(entries, observer) => {
+						for (const entry of entries) {
+							if (entry.isIntersecting) {
+								entry.target.classList.add('is-visible');
+								observer.unobserve(entry.target);
+							}
+						}
+					},
+					{ threshold: 0.12, rootMargin: '0px 0px -8% 0px' },
+				);
+
+				revealTargets.forEach((target) => {
+					target.dataset.revealReady = '';
+					getComputedStyle(target).opacity;
+				});
+
+				requestAnimationFrame(() => {
+					if (revealObserver) {
+						revealTargets.forEach((target) => {
+							target.dataset.revealArmed = '';
+						});
+					}
+				});
+
+				revealTargets.forEach((target) => revealObserver?.observe(target));
+			};
+
+			startReveals();
+			revealMotion.addEventListener('change', startReveals);
+		</script>
 	</body>
 </html>

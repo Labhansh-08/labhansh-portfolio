@@ -1,16 +1,28 @@
+---
+import BrandMark from './BrandMark.astro';
+
+interface Props {
+	homePath?: string;
+}
+
+const { homePath = '' } = Astro.props;
+const sectionHref = (section: string) => `${homePath}#${section}`;
+---
+
 <header class="site-header">
 	<div class="site-header__inner">
-		<a class="wordmark" href="#top" aria-label="Labhansh Chauhan - home">
-			<span class="wordmark__mark" aria-hidden="true">L</span>
+		<a class="wordmark" href={sectionHref('top')} aria-label="Labhansh Chauhan - home">
+			<BrandMark />
 			<span class="wordmark__name">Labhansh Chauhan</span>
 		</a>
 
 		<nav class="desktop-nav" aria-label="Main navigation">
-			<a href="#top" aria-current="page">Home</a>
-			<a href="#about">About</a>
-			<a href="#education">Education</a>
-			<a href="#focus">Focus</a>
-			<a href="#contact">Contact</a>
+			<a href={sectionHref('top')} aria-current={homePath ? undefined : 'page'}>Home</a>
+			<a href={sectionHref('about')}>About</a>
+			<a href={sectionHref('education')}>Education</a>
+			<a href={sectionHref('focus')}>Technical interests</a>
+			<a href={sectionHref('projects')}>Projects</a>
+			<a class="desktop-nav__contact" href={sectionHref('contact')}>Contact</a>
 		</nav>
 
 		<a
@@ -20,14 +32,14 @@
 			rel="noopener noreferrer"
 			aria-label="Visit Labhansh Chauhan on GitHub (opens in a new tab)"
 		>
-			GitHub <span aria-hidden="true">↗</span>
+			GitHub <span class="header-link__arrow" aria-hidden="true">↗</span>
 		</a>
 
 		<div class="mobile-nav" data-mobile-nav>
 			<button
 				class="mobile-nav__toggle"
 				type="button"
-				aria-label="Toggle navigation"
+				aria-label="Toggle navigation menu"
 				aria-expanded="false"
 				aria-controls="mobile-nav-panel"
 			>
@@ -35,11 +47,12 @@
 				<span class="mobile-nav__icon" aria-hidden="true"><i></i><i></i></span>
 			</button>
 			<nav class="mobile-nav__panel" id="mobile-nav-panel" aria-label="Mobile navigation" hidden>
-				<a href="#top" aria-current="page">Home</a>
-				<a href="#about">About</a>
-				<a href="#education">Education</a>
-				<a href="#focus">Focus</a>
-				<a href="#contact">Contact</a>
+				<a href={sectionHref('top')} aria-current={homePath ? undefined : 'page'}>Home</a>
+				<a href={sectionHref('about')}>About</a>
+				<a href={sectionHref('education')}>Education</a>
+				<a href={sectionHref('focus')}>Technical interests</a>
+				<a href={sectionHref('projects')}>Projects</a>
+				<a class="mobile-nav__contact" href={sectionHref('contact')}>Contact</a>
 				<a
 					class="mobile-nav__profile"
 					href="https://github.com/Labhansh-08"

@@ -1,0 +1,43 @@
+---
+interface Props {
+	variant: 'card' | 'detail';
+	captionId: string;
+}
+
+const { variant, captionId } = Astro.props;
+---
+
+<figure
+	class:list={['project-diagram', `project-diagram--${variant}`]}
+	aria-labelledby={captionId}
+>
+	<div class="project-visual__meta" aria-hidden="true">
+		<span>GPIO / signal path</span>
+		<span>NUCLEO-G474RE</span>
+	</div>
+
+	<div class="project-flow">
+		<div class="project-flow__node">
+			<span class="project-flow__label">User button</span>
+			<strong>B1</strong>
+			<span class="project-flow__detail">PC13 / GPIO input</span>
+		</div>
+		<span class="project-flow__arrow" aria-hidden="true">→</span>
+		<div class="project-flow__node project-flow__node--board">
+			<span class="project-flow__label">Development board</span>
+			<strong>STM32</strong>
+			<span class="project-flow__detail">NUCLEO-G474RE</span>
+		</div>
+		<span class="project-flow__arrow" aria-hidden="true">→</span>
+		<div class="project-flow__node">
+			<span class="project-flow__label">Onboard LED</span>
+			<strong>LD2</strong>
+			<span class="project-flow__detail">PA5 / GPIO output</span>
+		</div>
+	</div>
+
+	<figcaption class="project-visual__caption" id={captionId}>
+		<span class="project-visual__caption-mark" aria-hidden="true"></span>
+		Button input controls the onboard LED
+	</figcaption>
+</figure>
